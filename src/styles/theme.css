@@ -188,22 +188,11 @@ img {
 }
 
 .section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  display: block;
+  font-size: var(--step-0);
+  font-weight: 600;
   color: var(--accent);
-  margin-bottom: var(--space-3);
-}
-
-.section-eyebrow::before {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: var(--accent);
+  margin-bottom: var(--space-2);
 }
 
 .section-title {
@@ -276,7 +265,6 @@ img {
 .chip {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-mono);
   font-size: var(--step--1);
   color: var(--text-soft);
   background: var(--surface);

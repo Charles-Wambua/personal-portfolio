@@ -106,30 +106,30 @@ const PAYMENT_LAYERS = [
   {
     title: "Channels",
     nodes: [
-      { id: "app", label: "Mobile App", sub: "Flutter · React Native" },
+      { id: "app", label: "Mobile App", sub: "Flutter, React Native" },
       { id: "ussd", label: "USSD", sub: "Africa's Talking" },
       { id: "ops", label: "Ops Console", sub: "Next.js" },
     ],
   },
   {
     title: "Edge",
-    nodes: [{ id: "gateway", label: "API Gateway", sub: "AuthN · rate limit" }],
+    nodes: [{ id: "gateway", label: "API Gateway", sub: "AuthN, rate limit" }],
   },
   {
     title: "Domain services",
     nodes: [
-      { id: "orchestrator", label: "Payment Orchestrator", sub: "Spring Boot · saga" },
+      { id: "orchestrator", label: "Payment Orchestrator", sub: "Spring Boot, saga" },
       { id: "onboarding", label: "Onboarding", sub: "KYC workflow" },
       { id: "ledger", label: "Ledger", sub: "double-entry" },
-      { id: "notify", label: "Notifications", sub: "AT SMS · push" },
+      { id: "notify", label: "Notifications", sub: "AT SMS, push" },
     ],
   },
   {
     title: "State & streaming",
     nodes: [
       { id: "kafka", label: "Kafka", sub: "event backbone" },
-      { id: "redis", label: "Redis", sub: "idempotency · cache" },
-      { id: "postgres", label: "PostgreSQL", sub: "ledger · outbox" },
+      { id: "redis", label: "Redis", sub: "idempotency, cache" },
+      { id: "postgres", label: "PostgreSQL", sub: "ledger, outbox" },
     ],
   },
   {
@@ -147,10 +147,10 @@ const PAYMENT_LAYERS = [
 ];
 
 export const ARCH_PLATFORM = [
-  { label: "Kubernetes", sub: "HPA · rolling deploys" },
+  { label: "Kubernetes", sub: "HPA, rolling deploys" },
   { label: "Terraform + GitOps", sub: "reproducible infra" },
-  { label: "OpenTelemetry", sub: "traces · metrics · logs" },
-  { label: "Grafana + Prometheus", sub: "SLO dashboards · alerts" },
+  { label: "OpenTelemetry", sub: "traces, metrics, logs" },
+  { label: "Grafana + Prometheus", sub: "SLO dashboards, alerts" },
 ];
 
 const PAYMENT_FLOW = [
@@ -208,37 +208,37 @@ const API_LAYERS = [
   {
     title: "Consumers",
     nodes: [
-      { id: "web", label: "Web App", sub: "React · Next.js" },
+      { id: "web", label: "Web App", sub: "React, Next.js" },
       { id: "mobile", label: "Mobile App", sub: "Flutter" },
       { id: "partner", label: "Partner API", sub: "OAuth2 clients" },
     ],
   },
   {
     title: "Edge",
-    nodes: [{ id: "gateway", label: "API Gateway", sub: "versioning · rate limit" }],
+    nodes: [{ id: "gateway", label: "API Gateway", sub: "versioning, rate limit" }],
   },
   {
     title: "Services",
     nodes: [
-      { id: "auth", label: "Auth Service", sub: "OAuth2 · JWT" },
-      { id: "orders", label: "Orders API", sub: "Spring Boot · REST" },
-      { id: "catalog", label: "Catalog API", sub: "FastAPI · gRPC" },
-      { id: "worker", label: "Workers", sub: "emails · reports" },
+      { id: "auth", label: "Auth Service", sub: "OAuth2, JWT" },
+      { id: "orders", label: "Orders API", sub: "Spring Boot, REST" },
+      { id: "catalog", label: "Catalog API", sub: "FastAPI, gRPC" },
+      { id: "worker", label: "Workers", sub: "emails, reports" },
     ],
   },
   {
     title: "Data",
     nodes: [
       { id: "redis", label: "Redis", sub: "cache-aside" },
-      { id: "postgres", label: "PostgreSQL", sub: "indexed · migrations" },
-      { id: "queue", label: "Queue", sub: "Kafka · SQS" },
+      { id: "postgres", label: "PostgreSQL", sub: "indexed, migrations" },
+      { id: "queue", label: "Queue", sub: "Kafka, SQS" },
     ],
   },
   {
     title: "Storage & search",
     nodes: [
       { id: "search", label: "Elasticsearch", sub: "full-text search" },
-      { id: "blob", label: "Object Storage", sub: "GCS · S3" },
+      { id: "blob", label: "Object Storage", sub: "GCS, S3" },
     ],
   },
 ];
@@ -299,33 +299,33 @@ const WEB_LAYERS = [
     title: "Client",
     nodes: [
       { id: "browser", label: "Browser", sub: "React 18" },
-      { id: "pwa", label: "Mobile Web", sub: "PWA · offline" },
+      { id: "pwa", label: "Mobile Web", sub: "PWA, offline" },
     ],
   },
   {
     title: "Edge",
     nodes: [
-      { id: "cdn", label: "CDN", sub: "static · images" },
-      { id: "middleware", label: "Edge Middleware", sub: "auth · locale" },
+      { id: "cdn", label: "CDN", sub: "static, images" },
+      { id: "middleware", label: "Edge Middleware", sub: "auth, locale" },
     ],
   },
   {
     title: "Rendering",
     nodes: [
-      { id: "ssr", label: "Next.js Server", sub: "SSR · streaming" },
+      { id: "ssr", label: "Next.js Server", sub: "SSR, streaming" },
       { id: "isr", label: "ISR Cache", sub: "revalidate on write" },
     ],
   },
   {
     title: "BFF",
-    nodes: [{ id: "bff", label: "BFF", sub: "GraphQL · aggregation" }],
+    nodes: [{ id: "bff", label: "BFF", sub: "GraphQL, aggregation" }],
   },
   {
     title: "Backends",
     nodes: [
       { id: "users", label: "Users API", sub: "REST" },
       { id: "content", label: "Content API", sub: "headless CMS" },
-      { id: "rum", label: "RUM", sub: "Sentry · Web Vitals" },
+      { id: "rum", label: "RUM", sub: "Sentry, Web Vitals" },
     ],
   },
 ];
@@ -463,7 +463,7 @@ export const EXPERIENCES = [
   {
     id: "spiro",
     title: "Software Engineer",
-    company: "Spiro · Africa Smart Mobility Solutions",
+    company: "Spiro (Africa Smart Mobility Solutions)",
     period: "Jun 2025 to Present",
     location: "Nairobi, Kenya",
     summary:
@@ -567,6 +567,8 @@ export const EXPERIENCES = [
 ];
 
 // ── PROJECTS as case studies ────────────────────────────────────────────────
+// `earlier: true` lists a project in the compact "Earlier work" rows.
+// `phones` holds portrait screenshots, `images` holds wide ones.
 // Each project follows a problem → approach → outcome narrative — the structure
 // recruiters and clients read for seniority.
 //
@@ -576,31 +578,168 @@ export const EXPERIENCES = [
 //   Left empty, the Impact block simply hides — nothing fake is ever shown.
 export const PROJECTS = [
   {
+    id: 10,
+    title: "Sokoni",
+    year: "2026",
+    category: "Full Stack",
+    role: "Product design and full-stack engineering",
+    images: ["/assets/sokoni.webp"],
+    phones: ["/assets/sokoni-phone.webp"],
+    description:
+      "Turns a WhatsApp selling group into a searchable online shop. Sellers keep posting the way they always have, and Sokoni does the rest.",
+    problem:
+      "Many Kenyan sellers run their whole business in WhatsApp groups. Buyers scroll through hundreds of posts to find one item, and nobody can tell what has already been sold.",
+    approach:
+      "Built a multi-tenant platform that reads each post, works out the item, price, condition and area, and publishes it to that seller's own storefront. FastAPI and PostgreSQL sit behind a Next.js frontend, with Redis for queues and caching.",
+    outcomes: [
+      "Price drops, reposts and sold items are tracked automatically",
+      "Buyers can search, save, chat and make offers, or continue on WhatsApp",
+      "Each kind of shop gets its own design, from shoes to cars",
+    ],
+    metrics: [],
+    technologies: ["Next.js", "Python", "FastAPI", "PostgreSQL", "Redis"],
+  },
+  {
     id: 1,
     title: "Softnova Lab",
     link: "https://softnova-lab.vercel.app/",
-    year: "2024",
-    category: "Full Stack",
-    role: "Full-Stack Engineer",
-    images: ["/assets/softnova1.jpg", "/assets/softnova2.jpg", "/assets/softnova3.jpg"],
+    year: "2026",
+    category: "Frontend",
+    role: "Design and frontend engineering",
+    images: ["/assets/softnova-2026-1.webp", "/assets/softnova-2026-2.webp", "/assets/softnova-2026-3.webp"],
     description:
-      "A marketing and lead-generation platform for a software services studio, built for fast iteration and a polished first impression.",
+      "The website for my software studio, redesigned and rebuilt in 2026 to be faster, calmer and easier to use.",
     problem:
-      "The studio needed a credible, high-converting web presence that could be updated frequently without engineering bottlenecks, while loading fast on mobile across East African networks.",
+      "The first version was slow, jumped around as it loaded, and used too many colours to feel trustworthy.",
     approach:
-      "Built a server-rendered Next.js front end with Tailwind and Framer Motion for performance and motion, wired a Firebase-backed content and lead pipeline, and added Node.js services for form handling and notifications.",
+      "Rebuilt it in Next.js with one green palette, frosted glass and motion written in plain CSS instead of an animation library. The contact form's email code loads only when someone sends a message.",
     outcomes: [
-      "Shipped a responsive, SEO-friendly marketing site with sub-second navigation via Next.js routing",
-      "Enabled non-engineers to update content and capture leads without code changes",
-      "Established a reusable component system that sped up future page builds",
+      "Lighthouse performance went from 80 to 96, and accessibility from 84 to 100",
+      "Layout shift while loading went from 0.26 to zero",
+      "Known package vulnerabilities went from 18 to none",
+    ],
+    metrics: [
+      { value: "96", label: "Lighthouse performance" },
+      { value: "100", label: "Lighthouse accessibility" },
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    id: 11,
+    title: "Direct Publish",
+    year: "2026",
+    category: "Full Stack",
+    role: "Product design and full-stack engineering",
+    images: ["/assets/direct-publish.webp"],
+    description:
+      "Takes wholesaler posts from WhatsApp and turns them into priced, checked product listings on Jumia, for many shops at once.",
+    problem:
+      "Listing wholesale stock on a marketplace means copying photos, writing descriptions and working out prices by hand, for every product and every shop.",
+    approach:
+      "Built a pipeline of durable workflows that groups photos and captions into products, writes the listing with AI, applies each shop's pricing rules, and submits through the Jumia API. Each step is saved, so an interrupted job carries on from where it stopped.",
+    outcomes: [
+      "Anything uncertain goes to a person before it is published",
+      "Pricing rules and stock limits are set per shop",
+      "Failed jobs resume without repeating finished work",
     ],
     metrics: [],
-    technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "Firebase", "Node.js"],
+    technologies: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Jumia API"],
+  },
+  {
+    id: 12,
+    title: "Unkittered",
+    year: "2026",
+    category: "Mobile App",
+    role: "Mobile and backend engineering",
+    images: [],
+    phones: ["/assets/unkittered-welcome.webp", "/assets/unkittered-packs.webp"],
+    description:
+      "A dating, friendship and meetup app for people who are happily child-free, and for the pets who come with them.",
+    problem:
+      "A social app has to feel instant and stay safe: live chat, real payments and member safety all need to work from the start.",
+    approach:
+      "Built the Flutter app and its Spring Boot backend, with live chat, stories and group meetups, M-Pesa top-ups and withdrawals through Daraja, and AWS SQS for background work.",
+    outcomes: [
+      "Member verification, blocking and account deletion are built in",
+      "M-Pesa works in both directions, for top-ups and withdrawals",
+      "Light and dark themes, tested down to small screens and large text",
+    ],
+    metrics: [],
+    technologies: ["Flutter", "Java", "Spring Boot", "PostgreSQL", "Redis", "AWS SQS"],
+  },
+  {
+    id: 13,
+    title: "Njia",
+    year: "2026",
+    category: "Full Stack",
+    role: "Planning engine and interface design",
+    images: ["/assets/njia.webp"],
+    phones: ["/assets/njia-phone.webp"],
+    description:
+      "Delivery planning on Nairobi's real road network. The planning engine is built and tested, and the dispatcher and driver apps are designed around it.",
+    problem:
+      "Choosing the order of stops by hand wastes hours of driving and misses delivery windows, and the plan falls apart as soon as a road closes.",
+    approach:
+      "Wrote a route optimiser in TypeScript over a road graph of about 3,100 junctions from OpenStreetMap. It balances driving time, delivery windows and van capacity, and plans again when a road is closed.",
+    outcomes: [
+      "Tested on six simulated days, each with four vans and 36 stops",
+      "Compared against always driving to the nearest stop next",
+      "The screens shown are designs filled with the engine's real output",
+    ],
+    metrics: [
+      { value: "31%", label: "less driving in simulation" },
+      { value: "85 to 3", label: "late stops across six simulated days" },
+    ],
+    technologies: ["TypeScript", "Route Optimisation", "Graph Search", "OpenStreetMap"],
+    credit: "Map data © OpenStreetMap contributors",
+  },
+  {
+    id: 14,
+    title: "Hesabu",
+    year: "2026",
+    category: "Full Stack",
+    role: "Matching engine and interface design",
+    images: ["/assets/hesabu.webp"],
+    description:
+      "Matches M-Pesa payments to invoices and explains every match. The matching engine is built and tested, and the console is designed around it.",
+    problem:
+      "Customers mistype account numbers, pay in parts, or cover several invoices at once, so someone ends up matching payments by hand at the end of every day.",
+    approach:
+      "Wrote a matching engine that scores each possible invoice, keeps the reasons for its choice, and holds duplicates and unusual payments for a person to check.",
+    outcomes: [
+      "Tested on 6,404 simulated payments across 40 days",
+      "Every suggestion comes with the reasons behind it",
+      "The screen shown is a design filled with the engine's real output",
+    ],
+    metrics: [
+      { value: "81%", label: "matched automatically in simulation" },
+      { value: "99.8%", label: "of those matches were correct" },
+    ],
+    technologies: ["TypeScript", "M-Pesa", "Fuzzy Matching", "Anomaly Detection"],
+  },
+  {
+    id: 15,
+    title: "Charles' Home",
+    year: "2026",
+    category: "Frontend",
+    role: "Design and engineering",
+    images: ["/assets/charles-home.webp"],
+    description:
+      "An ambient home screen for Samsung TVs. The clock sits inside the photograph, behind the mountain ridges.",
+    problem:
+      "TV home screens are full of adverts and menus. I wanted one that looks good from across the room, on hardware with little power to spare.",
+    approach:
+      "Prepared depth masks ahead of time so the TV has less to do, and built the interface in plain JavaScript and CSS for Tizen, designed for a remote control.",
+    outcomes: ["Works fully offline", "No adverts and no tracking"],
+    metrics: [],
+    technologies: ["JavaScript", "CSS", "Tizen"],
+    credit: "Photo: Ximonic (Simo Räsänen), CC BY-SA 3.0",
   },
   {
     id: 2,
     title: "Diva International",
     link: "https://member.divasecretintl.com/backend/register",
+    earlier: true,
     year: "2022",
     category: "Full Stack",
     role: "Full-Stack Engineer",
@@ -623,6 +762,7 @@ export const PROJECTS = [
     id: 3,
     title: "Sub County CDF Bursary",
     link: "https://machakoscdf-api.onrender.com/",
+    earlier: true,
     year: "2023",
     category: "Mobile App",
     role: "Mobile & Backend Engineer",
@@ -644,7 +784,7 @@ export const PROJECTS = [
   {
     id: 5,
     title: "MotoHub Car Marketplace",
-    link: "https://www.motorhub.co.ke/about-us",
+    earlier: true,
     year: "2022",
     category: "Full Stack",
     role: "Full-Stack Engineer",
@@ -666,6 +806,7 @@ export const PROJECTS = [
   {
     id: 8,
     title: "Corporate Sites & DevOps",
+    earlier: true,
     year: "2024",
     category: "DevOps",
     role: "Engineer & DevOps",
@@ -687,6 +828,7 @@ export const PROJECTS = [
   {
     id: 9,
     title: "Mobile App Delivery",
+    earlier: true,
     year: "2024",
     category: "Mobile App",
     role: "Mobile Engineer",
@@ -709,6 +851,7 @@ export const PROJECTS = [
     id: 6,
     title: "Gaming Analyzer",
     link: "https://efootball.onrender.com/",
+    earlier: true,
     year: "2021",
     category: "Full Stack",
     role: "Full-Stack Engineer",
@@ -726,28 +869,6 @@ export const PROJECTS = [
     ],
     metrics: [],
     technologies: ["React.js", "Express.js", "MongoDB", "Material UI"],
-  },
-  {
-    id: 4,
-    title: "Developer Portfolio",
-    link: "https://charles-dev-portfolio.onrender.com/",
-    year: "2024",
-    category: "Frontend",
-    role: "Frontend Engineer",
-    images: ["/assets/port1.jpg", "/assets/port2.jpg", "/assets/port3.jpg"],
-    description:
-      "A responsive personal portfolio focused on performance, motion, and a content-first design.",
-    problem:
-      "Needed a fast, polished personal site that presents work clearly and reflects a senior engineering standard rather than a templated look.",
-    approach:
-      "Built a responsive React app with a design-token system, Framer Motion for tasteful motion, and a content-first layout optimized for clarity.",
-    outcomes: [
-      "Delivered a fast, fully responsive single-page experience",
-      "Established a reusable design-token system for consistent styling",
-      "Prioritized accessibility and content hierarchy over decoration",
-    ],
-    metrics: [],
-    technologies: ["React.js", "Framer Motion", "CSS", "Ant Design"],
   },
 ];
 

@@ -29,10 +29,7 @@
 }
 
 .logo__tagline {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 0.8rem;
+  color: var(--text-soft);
   margin-top: 2px;
 }

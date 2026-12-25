@@ -51,7 +51,7 @@ export const LogoMark = ({ size = 38 }) => {
   );
 };
 
-export const Logo = ({ tagline = "full-stack · systems", size }) => (
+export const Logo = ({ tagline = "Software engineer", size }) => (
   <span className="logo">
     <LogoMark size={size} />
     <span className="logo__text">

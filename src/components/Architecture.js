@@ -124,7 +124,7 @@ export const Architecture = () => {
         <div className="arch__toolbar">
           <span className="arch__file">
             <span className="arch__live" data-on={playing} />
-            trace · {scenario.trace}
+            {scenario.trace}
           </span>
           <div className="arch__controls">
             <button
@@ -190,7 +190,7 @@ export const Architecture = () => {
               <li key={s.title} className={`arch__span ${state}`}>
                 <button onClick={() => jumpTo(i)} aria-current={i === step}>
                   <span className="arch__span-t">
-                    {String(i + 1).padStart(2, "0")} · +{s.t}ms
+                    {s.t} ms
                   </span>
                   <span className="arch__span-title">{s.title}</span>
                 </button>
@@ -207,13 +207,13 @@ export const Architecture = () => {
             </>
           ) : (
             <p className="arch__detail-idle">
-              Press play, or pick any span, to walk the request path.
+              Press play, or pick any step, to walk the request path.
             </p>
           )}
         </div>
         <p className="arch__trace-foot">
-          {flow.length} spans · end-to-end ≈{" "}
-          {total < 1000 ? `${total}ms` : `${(total / 1000).toFixed(1)}s`}. {scenario.note}
+          {flow.length} steps, about{" "}
+          {total < 1000 ? `${total}ms` : `${(total / 1000).toFixed(1)}s`} end to end. {scenario.note}
         </p>
       </motion.div>
 

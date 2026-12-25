@@ -34,4 +34,6 @@ Single-page portfolio. `src/index.js` imports the global design system (`src/sty
 
 - **Icons:** UI/glyph icons use `lucide-react`; brand/social and devicon glyphs use Font Awesome / devicon classes loaded via CDN in `public/index.html`. Fonts (Inter, JetBrains Mono) are also loaded there.
 - **Project images** live in `public/assets/` and are referenced by absolute path (e.g. `/assets/softnova1.PNG`). Filenames are case-sensitive — match the existing casing (`.PNG` vs `.png`) exactly or images 404 in production.
+- **Project entries:** `images` holds wide screenshots and `phones` portrait ones; `earlier: true` moves a project to the compact "Earlier work" rows.
+- **Style:** no `//` or `01 /` labels, no lines beside headings, no uppercase monospace labels.
 - **Legacy libraries still in `package.json`** (MUI, Ant Design, Bootstrap, react-bootstrap, jQuery, styled-components) are no longer imported by any live component after the rebuild — they're tree-shaken out of the bundle but remain as dependencies. Prefer the design-system primitives over reintroducing them; they can be pruned from `package.json` in a future cleanup.

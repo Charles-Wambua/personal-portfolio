@@ -133,8 +133,8 @@ const Hero = () => {
           </motion.ul>
 
           <motion.div className="hero__cta" variants={fade(0.2)}>
-            <a href="#architecture" className="btn btn-primary">
-              See the architecture <ArrowRight size={18} />
+            <a href="#work" className="btn btn-primary">
+              See my work <ArrowRight size={18} />
             </a>
             <a href="#contact" className="btn btn-ghost">
               Get in touch <ArrowDownRight size={18} />

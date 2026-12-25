@@ -20,7 +20,7 @@ const Footer = () => {
       <div className="footer__inner">
         <div className="footer__top">
           <a href="#top" className="footer__brand">
-            <Logo size={44} tagline="Software engineer · Nairobi, KE" />
+            <Logo size={44} tagline="Software engineer in Nairobi" />
           </a>
 
           <nav className="footer__nav">

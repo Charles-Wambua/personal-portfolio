@@ -110,11 +110,8 @@
 }
 
 .arch__layer-title {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 0.8rem;
+  color: var(--text-soft);
 }
 
 .arch__nodes {
@@ -177,11 +174,8 @@
 }
 
 .arch__platform-title {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+  font-size: 0.8rem;
+  color: var(--text-soft);
   margin-right: var(--space-2);
 }
 
@@ -274,10 +268,6 @@
 .arch__detail-title {
   color: var(--accent);
   font-weight: 500;
-}
-
-.arch__detail-title::before {
-  content: "› ";
 }
 
 .arch__detail p {

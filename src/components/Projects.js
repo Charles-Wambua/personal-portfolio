@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -8,7 +9,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Globe,
-  Lock,
   UserRound,
 } from "lucide-react";
 import { PROJECTS } from "./data";
@@ -37,9 +37,15 @@ const Projects = () => {
   const [selected, setSelected] = useState(null);
   const [slide, setSlide] = useState(0);
   const [filter, setFilter] = useState("All");
+  const [root, setRoot] = useState(null);
 
-  const visible =
+  useEffect(() => setRoot(document.querySelector(".app-root")), []);
+
+  const matching =
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const visible = matching.filter((p) => !p.earlier);
+  const earlier = matching.filter((p) => p.earlier);
+  const gallery = selected ? [...selected.images, ...(selected.phones || [])] : [];
 
   const open = (project) => {
     setSelected(project);
@@ -48,9 +54,9 @@ const Projects = () => {
   const close = () => setSelected(null);
 
   const next = () =>
-    setSlide((s) => (s + 1) % selected.images.length);
+    setSlide((s) => (s + 1) % gallery.length);
   const prev = () =>
-    setSlide((s) => (s - 1 + selected.images.length) % selected.images.length);
+    setSlide((s) => (s - 1 + gallery.length) % gallery.length);
 
   // Lock scroll + handle keyboard while modal is open.
   useEffect(() => {
@@ -78,10 +84,10 @@ const Projects = () => {
         variants={reveal}
       >
         <span className="section-eyebrow">Selected work</span>
-        <h2 className="section-title">Projects &amp; case studies</h2>
+        <h2 className="section-title">Projects</h2>
         <p className="section-lead">
-          Products I've designed, built, and shipped across full-stack
-          platforms, mobile apps, and cloud infrastructure.
+          Products I've designed and engineered, from marketplaces and
+          mobile apps to the engines behind them. Screens show demo data.
         </p>
       </motion.div>
 
@@ -125,6 +131,19 @@ const Projects = () => {
                 aria-label={`${project.title}: open case study`}
               >
                 <div className="project__stage">
+                  {!project.images.length ? (
+                    <div className="project__phones">
+                      {project.phones.map((src, n) => (
+                        <img
+                          key={src}
+                          src={src}
+                          alt={`${project.title} app screen ${n + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ))}
+                    </div>
+                  ) : (
                   <div className="project__stack">
                   {project.images[1] && (
                     <div className="project__frame project__frame--back" aria-hidden="true">
@@ -136,10 +155,12 @@ const Projects = () => {
                       <span className="project__dots">
                         <i /> <i /> <i />
                       </span>
-                      <span className="project__url">
-                        {host ? <Globe size={11} /> : <Lock size={11} />}
-                        {host || "private build"}
-                      </span>
+                      {host && (
+                        <span className="project__url">
+                          <Globe size={11} />
+                          {host}
+                        </span>
+                      )}
                     </div>
                     <div className="project__shot">
                       <img
@@ -150,17 +171,22 @@ const Projects = () => {
                       />
                     </div>
                   </div>
+                  {project.phones && (
+                    <img
+                      className="project__phone"
+                      src={project.phones[0]}
+                      alt={`${project.title} on a phone`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                   </div>
+                  )}
                 </div>
 
                 <div className="project__body">
                   <div className="project__meta">
-                    <span>
-                      <span className="project__index">
-                        {String(PROJECTS.indexOf(project) + 1).padStart(2, "0")}
-                      </span>
-                      {project.category}
-                    </span>
+                    <span>{project.category}</span>
                     <span>{project.year}</span>
                   </div>
                   <h3 className="project__title">{project.title}</h3>
@@ -203,6 +229,29 @@ const Projects = () => {
         </AnimatePresence>
       </motion.div>
 
+      {earlier.length > 0 && (
+        <div className="earlier">
+          <h3 className="earlier__title">Earlier work</h3>
+          <ul className="earlier__list">
+            {earlier.map((p) => (
+              <li key={p.id}>
+                <button className="earlier__row" onClick={() => open(p)}>
+                  <img src={p.images[0]} alt="" loading="lazy" decoding="async" />
+                  <span className="earlier__text">
+                    <strong>{p.title}</strong>
+                    <span>{p.description}</span>
+                  </span>
+                  <span className="earlier__year">{p.year}</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Rendered at the app root so it sits above the navbar and keeps the theme. */}
+      {root && createPortal(
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -226,10 +275,10 @@ const Projects = () => {
 
               <div className="modal__gallery">
                 <img
-                  src={selected.images[slide]}
+                  src={gallery[slide]}
                   alt={`${selected.title} screenshot ${slide + 1}`}
                 />
-                {selected.images.length > 1 && (
+                {gallery.length > 1 && (
                   <>
                     <button
                       className="modal__nav modal__nav--prev"
@@ -246,7 +295,7 @@ const Projects = () => {
                       <ChevronRight size={20} />
                     </button>
                     <div className="modal__dots">
-                      {selected.images.map((_, idx) => (
+                      {gallery.map((_, idx) => (
                         <button
                           key={idx}
                           className={`modal__dot ${idx === slide ? "active" : ""}`}
@@ -266,7 +315,7 @@ const Projects = () => {
                     <h3 className="modal__title">{selected.title}</h3>
                     {selected.role && (
                       <span className="modal__role">
-                        {selected.role} · {selected.year}
+                        {selected.role}, {selected.year}
                       </span>
                     )}
                   </div>
@@ -318,6 +367,8 @@ const Projects = () => {
                   )}
                 </div>
 
+                {selected.credit && <p className="modal__credit">{selected.credit}</p>}
+
                 <div className="modal__tags">
                   {selected.technologies.map((t) => (
                     <span className="chip" key={t}>
@@ -329,7 +380,9 @@ const Projects = () => {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+        root
+      )}
     </section>
   );
 };
